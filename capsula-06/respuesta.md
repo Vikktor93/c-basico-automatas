@@ -12,4 +12,4 @@ Responde en tres a cinco líneas, con tus palabras.
 ## Tu respuesta
 
 <!-- Escribe tu respuesta debajo de esta línea. -->
-
+Ahora `intercambiar(&a, &b)` recibe las direcciones de memoria de `a` y `b`, no solo sus valores, y `*x = *y` guarda en la dirección de `x` el valor que está en la dirección de `y`. `scanf("%d", &n)` necesita `&` porque debe modificar la variable `n` en su ubicación de memoria con el dato leído. En cambio, `printf("%d\n", n)` solo consulta el valor de `n` para imprimirlo, por lo que no requiere su dirección.
