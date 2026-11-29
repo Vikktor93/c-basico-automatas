@@ -21,5 +21,7 @@ Responde en tres a cinco líneas, con tus palabras.
 
 ## Tu respuesta
 
-1. 
+1. sizeof s devuelve 6 porque cuenta todos los bytes del arreglo, incluido el carácter '\0'. 
+En cambio, largo(s) devuelve 5 porque cuenta únicamente las letras de la palabra dada.
 
+2. t tiene espacio para las 5 letras, pero le falta el carácter nulo '\0', que indica dónde termina la cadena. Sin él, largo(t) puede seguir leyendo memoria fuera del arreglo, devolviendo un número incorrecto o provocando un error.
