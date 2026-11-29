@@ -19,10 +19,7 @@ int main(void)
     int a = 1, b = 2;
     printf("antes:   a=%d b=%d\n", a, b);
 
-    /* TODO 4: llama a intercambiar para que cambie a y b.
-     *   Pista: la función no necesita los valores de a y b, sino
-     *   dónde están guardados.
-     */
+    intercambiar(&a, &b);
 
     printf("después: a=%d b=%d\n", a, b);
 
@@ -44,7 +41,6 @@ int main(void)
             printf("no tiene 1\n");
     }
 
-    printf("TODO: completar punteros.c\n");
     return 0;
 }
 
@@ -53,8 +49,9 @@ int main(void)
  */
 void intercambiar(int *x, int *y)
 {
-    (void)x;    /* borra estas dos líneas al implementar la función */
-    (void)y;
+    int temporal = *x;
+    *x = *y;
+    *y = temporal;
 }
 
 /* TODO 2: contar_simbolos cuenta los '0' y los '1' de w y deja los
@@ -65,9 +62,17 @@ void intercambiar(int *x, int *y)
  */
 void contar_simbolos(const char *w, int *ceros, int *unos)
 {
-    (void)w;    /* borra estas tres líneas al implementar la función */
-    (void)ceros;
-    (void)unos;
+    *ceros = 0;
+    *unos = 0;
+
+    while (*w != '\0') {
+        if (*w == '0') {
+            (*ceros)++;
+        } else if (*w == '1') {
+            (*unos)++;
+        }
+        w++;
+    }
 }
 
 /* TODO 3: buscar retorna un puntero a la PRIMERA aparición de c en w,
@@ -77,7 +82,11 @@ void contar_simbolos(const char *w, int *ceros, int *unos)
  */
 const char *buscar(const char *w, char c)
 {
-    (void)w;    /* borra estas dos líneas al implementar la función */
-    (void)c;
+    while (*w != '\0') {
+        if (*w == c) {
+            return w;
+        }
+        w++;
+    }
     return NULL;
 }
