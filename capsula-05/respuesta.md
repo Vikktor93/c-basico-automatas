@@ -22,4 +22,4 @@ Responde en tres a cinco líneas, con tus palabras.
 ## Tu respuesta
 
 <!-- Escribe tu respuesta debajo de esta línea. -->
-
+Porque 'sizeof s' cuenta los bytes incluyendo el '\0' por eso da 6, mientras que 'largo(s)' cuenta los símbolos que tiene una cadena hasta antes de \0, dando 5. A t le falta espacio para '\0' y como 'largo(t)' cuenta hasta encontrar '\0' este.
