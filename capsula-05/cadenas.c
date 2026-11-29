@@ -27,9 +27,9 @@ int main(void)
      *   Pista: el tamaño de todo el arreglo dividido por el tamaño de
      *   una palabra (palabras[0]).
      */
-    int n = 1;
+    size_t n_palabras = sizeof(palabras) / sizeof(palabras[0]);
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n_palabras; i++) {
         printf("w = %s: largo %d, %d unos, en {0,1}: %s\n",
                palabras[i][0] == '\0' ? "λ" : palabras[i],
                largo(palabras[i]),
@@ -37,7 +37,6 @@ int main(void)
                en_alfabeto(palabras[i], sigma) ? "sí" : "no");
     }
 
-    printf("TODO: completar cadenas.c\n");
     return 0;
 }
 
@@ -46,8 +45,11 @@ int main(void)
  */
 int largo(const char s[])
 {
-    (void)s;    /* borra esta línea al implementar la función */
-    return 0;
+    int len = 0;
+    while (s[len] != '\0') {
+        len++;
+    }
+    return len;
 }
 
 /* TODO 2: contar retorna cuántas veces aparece el carácter c en s.
@@ -55,9 +57,13 @@ int largo(const char s[])
  */
 int contar(const char s[], char c)
 {
-    (void)s;    /* borra estas dos líneas al implementar la función */
-    (void)c;
-    return 0;
+    int count = 0; 
+    for (int i = 0; s[i] != '\0'; i++) {
+        if ( s[i] == c) {
+            count++;
+        }
+    } 
+    return count;
 }
 
 /* TODO 3: en_alfabeto retorna true si TODOS los símbolos de s están en
@@ -69,7 +75,10 @@ int contar(const char s[], char c)
  */
 bool en_alfabeto(const char s[], const char sigma[])
 {
-    (void)s;    /* borra estas dos líneas al implementar la función */
-    (void)sigma;
-    return false;
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (contar(sigma, s[i]) == 0) {
+            return false;
+        }
+    }
+    return true;
 }

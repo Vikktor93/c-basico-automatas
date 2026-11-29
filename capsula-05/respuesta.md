@@ -21,5 +21,5 @@ Responde en tres a cinco líneas, con tus palabras.
 
 ## Tu respuesta
 
-<!-- Escribe tu respuesta debajo de esta línea. -->
+1. 
 
