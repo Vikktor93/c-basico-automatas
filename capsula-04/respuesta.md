@@ -18,6 +18,5 @@ Al llamar `intercambiar(a, b)` desde `main`, los valores de `a` y `b` **no cambi
 ¿Por qué `intercambiar` no cambió `a` y `b`? Responde en dos o tres líneas, con tus palabras.
 
 ## Tu respuesta
-
-<!-- Escribe tu respuesta debajo de esta línea. -->
+porque los cambios que se realizan en intercambiar afectan solo a las copias y no a las variables originales del main
 
